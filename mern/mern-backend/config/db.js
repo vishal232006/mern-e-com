@@ -4,16 +4,17 @@ dotenv.config();
 
 const connectdb = async () => {
     try {
-        console.log("Attempting to connect to MongoDB...");
+        console.log("Attempting to connect to MongoDB Atlas...");
         
-        await mongoose.connect(process.env.MONGO_URL, {
-              serverSelectionTimeoutMS: 10000, 
+        // Connect WITHOUT the deprecated options
+        await mongoose.connect(process.env.MONGO_URL,{
+              serverSelectionTimeoutMS: 10000, // Increased to 10 seconds
         });
         
-        console.log("✅ Database Connected Successfully");    
+        console.log("✅ Database Connected Successfully");   
     } catch (error) {
         console.error("❌ MongoDB Connection Error:", error.message);
-        process.exit(1);    
+        process.exit(1);   
     }
 };
 

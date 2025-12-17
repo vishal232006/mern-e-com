@@ -1,4 +1,4 @@
-const productModel = require("../model/Product"); 
+const productModel = require("../model/Product");
 
 exports.getProduct = async (req, res) => {
     try {
@@ -8,7 +8,7 @@ exports.getProduct = async (req, res) => {
         console.error(error);
         res.status(500).json({ error: 'Server error' });
     }
-}   
+}
 exports.postProduct = async (req, res) => {
     const { name, description, image, price, stock, category } = req.body;
     try {
@@ -16,7 +16,7 @@ exports.postProduct = async (req, res) => {
         await newProduct.save();
         res.status(201).json(newProduct);
     } catch (error) {
-        console.error("error in posting:", error);
+        console.error("error in posting");
         res.status(500).json({ error: 'Server error' });
     }
 }
@@ -43,7 +43,7 @@ exports.updateProduct = async (req, res) => {
         }
         res.json(updated)
     } catch (error) {
-        console.error("error in updating:", error);
+        console.error("error in posting");
         res.status(500).json({ error: 'Server error' });
     }
 }
